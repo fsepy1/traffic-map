@@ -1,7 +1,7 @@
 
-var API_KEY = 'kSYuLbop4ZpXpliVgoUgtU8gW4p3TXpU';
+var API_KEY = '77f9b1d7-b76c-4a21-abd3-2ade0ec037ec';
 
-var BASE_URL = 'https://api.tomtom.com/traffic/services/4/flowSegmentData/absolute/10/json';
+var BASE_URL = 'https://api-maps.yandex.ru/2.1/?apikey=77f9b1d7-b76c-4a21-abd3-2ade0ec037ec&lang=ru_RU';
 
 // Координаты Москвы (ключевые точки)
 var MOSCOW_POINTS = [
@@ -16,10 +16,10 @@ export async function fetchTrafficData() {
     console.warn('API ключ не вставлен. Используются тестовые данные.');
     return getMockData();
   }
-
+}
   var results = [];
 
-  // Простой цикл для запроса каждой точки
+
   for (var i = 0; i < MOSCOW_POINTS.length; i++) {
     var point = MOSCOW_POINTS[i];
     try {
@@ -51,7 +51,7 @@ export async function fetchTrafficData() {
     }
   }
 
-  // Если API ничего не вернул, отдаём тестовые данные
+
   return results.length > 0 ? results : getMockData();
 }
 
